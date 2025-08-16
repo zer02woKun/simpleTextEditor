@@ -1,7 +1,8 @@
 import sys
 from PySide6.QtUiTools import QUiLoader
-from PySide6.QtWidgets import QMainWindow, QApplication, QMenuBar, QFileDialog
+from PySide6.QtWidgets import QMainWindow, QApplication, QMenuBar, QFileDialog, QFontDialog
 from PySide6.QtCore import QFile
+from PySide6.QtGui import QFont
 
 
 
@@ -46,8 +47,17 @@ class MainWindow:
             with open(saveAsFile[0], 'w') as f:
                 f.write(contents)
 
-    def undoOperation(self,) -> None:
+    def undoOperation(self) -> None:
         self.ui.textEdit.undo()
+
+    def changeFont(self) -> None:
+        ok, font = QFontDialog.getFont(self.ui)
+
+        if ok:
+            self.ui.textEdit.setFont(font)
+
+
+
 
 
     def loadUi(self) -> None:
@@ -64,6 +74,7 @@ class MainWindow:
         self.ui.actionSave.triggered.connect(self.saveFile)
         self.ui.actionSave_as.triggered.connect(self.saveFileAs)
         self.ui.actionUndo.triggered.connect(self.undoOperation)
+        self.ui.actionSet_font.triggered.connect(self.changeFont)
         
     def run(self) -> None:
         self.ui.show()
